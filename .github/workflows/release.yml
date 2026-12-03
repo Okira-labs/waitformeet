@@ -28,7 +28,7 @@ env:
 jobs:
   image:
     name: Build and push the image
-    runs-on: waitformeet
+    runs-on: okira-labs
     steps:
       - uses: actions/checkout@v7
         with:
@@ -74,7 +74,7 @@ jobs:
 
   chart:
     name: Package and push the chart
-    runs-on: waitformeet
+    runs-on: okira-labs
     needs: image
     steps:
       - uses: actions/checkout@v7
@@ -117,7 +117,7 @@ jobs:
 
   release:
     name: Publish the GitHub release
-    runs-on: waitformeet
+    runs-on: okira-labs
     needs: [image, chart]
     permissions:
       # The only job that writes back to the repository, and only to create the

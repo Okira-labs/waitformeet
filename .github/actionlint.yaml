@@ -2,4 +2,4 @@
 # label is declared here rather than reported as a typo on every job.
 self-hosted-runner:
   labels:
-    - waitformeet
+    - okira-labs

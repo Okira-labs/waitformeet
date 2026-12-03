@@ -316,6 +316,11 @@ make assets   # bundle the TypeScript. No Node needed
 make run
 ```
 
+Use the golangci-lint version pinned in `GOLANGCI_VERSION` in
+`.github/workflows/ci.yml` for local lint checks. Update that pin when a Go
+toolchain update changes the compiler's export-data format; an older linter can
+report `cannot decode` and `export data version` errors even when the code builds.
+
 ### How the frontend is built
 
 There is no framework and no npm in the build. The client code is TypeScript, bundled

@@ -16,15 +16,19 @@ env:
   GOTOOLCHAIN: "auto"
   # Pinned, not "latest": a new golangci-lint release enables new checks, which
   # would fail CI on an unchanged commit.
-  GOLANGCI_VERSION: "v2.13.1"
+  # Keep the bundled analyzers compatible with GO_VERSION's export-data format.
+  GOLANGCI_VERSION: "v2.15.0"
   # esbuild strips TypeScript types without checking them, so a real compiler runs
   # separately. This is the only place Node appears anywhere in the project.
   TYPESCRIPT_VERSION: "6.0.3"
 
+# Every job runs on the Okira-labs organization runners (okira-infra ARC),
+# except for pull requests from forks: their code must never reach that
+# privileged pool, so they run on GitHub-hosted Linux instead.
 jobs:
   go:
     name: Go
-    runs-on: waitformeet
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'okira-labs' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -60,7 +64,7 @@ jobs:
 
   lint:
     name: golangci-lint
-    runs-on: waitformeet
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'okira-labs' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -80,7 +84,7 @@ jobs:
 
   assets:
     name: Frontend
-    runs-on: waitformeet
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'okira-labs' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -118,7 +122,7 @@ jobs:
 
   helm:
     name: Helm chart
-    runs-on: waitformeet
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'okira-labs' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -182,7 +186,7 @@ jobs:
 
   docker:
     name: Image
-    runs-on: waitformeet
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'okira-labs' }}
     steps:
       - uses: actions/checkout@v7
 
