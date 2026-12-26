@@ -78,7 +78,7 @@ jobs:
       - name: Enable automatic Go toolchain selection
         run: echo "GOTOOLCHAIN=auto" >> "$GITHUB_ENV"
 
-      - uses: golangci/golangci-lint-action@v9
+      - uses: golangci/golangci-lint-action@v10.0.0
         with:
           version: ${{ env.GOLANGCI_VERSION }}
 
